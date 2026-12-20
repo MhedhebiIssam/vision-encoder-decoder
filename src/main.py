@@ -8,7 +8,7 @@ BATCH_SIZE = 12
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 MODEL_FILE  = Path(__file__).resolve().parent  / "auto_encoder.pth"
 TEST_FOLDER_IMAGES = Path(__file__).resolve().parent.parent / "data" / "test_data"
-GENERATED_IMAGES_FOLDER = Path(__file__).resolve().parent.parent / "data" / "test_data"
+GENERATED_IMAGES_FOLDER = Path(__file__).resolve().parent.parent / "data" / "generated_images"
 state = torch.load(MODEL_FILE , map_location=DEVICE , weights_only = True)
 model = AutoEncoder().to(DEVICE)
 model.load_state_dict(state)
